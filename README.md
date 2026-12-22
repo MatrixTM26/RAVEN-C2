@@ -4,13 +4,9 @@
 
 # RAVEN C2 Framework
 
-A multi-platform adversary emulation framework.
+RAVEN is a Java-based, multi-platform adversary-emulation and command-and-control framework for authorized security testing. It provides TCP, TLS, mutual-TLS, HTTP, and HTTPS listeners, several operator interfaces, agent generation, session management, and a collaborative TeamServer mode.
 
----
-
-## Overview
-
-> This tool is currently under development. In some release versions, you may encounter functional errors or logic flaws.
+> RAVEN is under active development. Use a version-controlled lab environment and test changes before operational use.
 
 <details>
 <summary>LEGAL DISCLAIMER</summary>
@@ -55,26 +51,23 @@ A multi-platform adversary emulation framework.
 
 ## Features
 
-- **Multi-Interface Support** — Web Panel (HTTP), CLI, JavaFX GUI
-- **AES-256-GCM Encryption** — All agent communication is encrypted end-to-end
-- **Mutual TLS (mTLS)** — Agent authentication via PKCS12 certificates
-- **Multi-Protocol Sessions** — RAVEN agents, Meterpreter, Reverse Shells
-- **Certificate Manager** — Full CA, server, and agent cert lifecycle management
-- **File Transfer** — Upload and download files to/from agents
-- **Session Management** — Thread-safe concurrent session handling
-- **Event System** — Decoupled event-driven architecture
-- **Cross-Platform** — Runs on Windows, Linux, macOS via JVM
-- **Database Support** — In-memory, SQLite, PostgreSQL, and MongoDB backends
-- **Operator Roles** — Role-based access control (SUPER, ADMIN, OPERATOR, MEMBER)
-- **TeamServer Mode** — Multi-operator collaborative C2 with dedicated REST API
-- **Operator Profiles** — Save, load, clone, and edit session profiles
-- **Configurable** — All settings via `config/server/raven.properties`
+- **Interfaces:** standalone CLI, JavaFX GUI, standalone or integrated Web Panel, and TeamServer CLI/GUI/Web clients
+- **Listeners:** multi-protocol, raw TCP, HTTP, HTTPS, TLS, mutual TLS, and full mTLS
+- **Agent generation:** Java agent source plus PKCS12 agent and CA certificates
+- **Supported agent languages:** Java source generation from the server; the included standalone implant is Java
+- **Session operations:** listing, targeting, command execution, broadcasts, task history, and session export
+- **Recon and filesystem:** system discovery, screenshots, clipboard, keylogging, browser credentials, file search, and file transfer
+- **Lateral operations:** pivots, port forwarding, SOCKS5, spawning, shellcode injection, and persistence
+- **Operator controls:** SUPER, ADMIN, OPERATOR, and MEMBER roles; profiles, chat, kick, and account management
+- **Storage:** in-memory, SQLite, PostgreSQL, and MongoDB backends
+- **Transport security:** TLSv1.3 configuration and mTLS certificate validation where enabled
+- **Cross-platform:** Windows, Linux, and macOS support through the JVM
 
 ---
 
 ## Requirements
 
-- **Java 17+** (JDK with JavaFX for GUI mode)
+- **Java 21+** (Temurin or equivalent JDK; JavaFX GUI requires platform JavaFX components)
 - **Maven 3.8+**
 - **Git**
 
@@ -85,8 +78,8 @@ A multi-platform adversary emulation framework.
 ### 1. Clone the Repository
 
 ```bash
-git clone --branch main https://github.com/MatrixTM26/RAVEN.git
-cd RAVEN
+git clone --branch main https://github.com/MatrixTM26/RAVEN-C2.git
+cd RAVEN-C2
 ```
 
 <details>
@@ -95,8 +88,8 @@ cd RAVEN
 > CONTRIB branch — for contributions, pull requests, and development
 
 ```bash
-git clone --branch contrib https://github.com/MatrixTM26/RAVEN.git
-cd RAVEN
+git clone --branch contrib https://github.com/MatrixTM26/RAVEN-C2.git
+cd RAVEN-C2
 ```
 
 > **MASTER | SEC | DEV** — Reserved for owner/admin commits and upcoming version development only.
@@ -106,46 +99,27 @@ cd RAVEN
 ### 2. Build the Project
 
 ```bash
+cd RAVEN/RAVEN-SERVER
 mvn clean package -q
 ```
 
-Output: `target/raven-3.0.0.jar`
+The Maven assembly is written to `RAVEN/RAVEN-SERVER/target/raven-3.0.0.jar`.
+The repository also contains a prebuilt copy at `RAVEN/raven.jar`.
 
 ---
 
 ## Configuration
 
-All server settings are managed in `config/server/raven.properties`:
-
-```properties
-# C2 listener
-server.host=0.0.0.0
-server.port=4444
-server.mode=multi
-
-# Web panel
-web.host=0.0.0.0
-web.port=5000
-
-# Database backend (none | sqlite | postgres | mongo)
-db.type=none
-
-# TLS protocol
-cert.tls.protocol=TLSv1.3
-
-# Logging
-logging.level=INFO
-logging.file.enabled=false
-```
+Server and operator settings are defined in `RAVEN/RAVEN-SERVER/config/`. Review the supplied defaults and documentation before using the software in an authorized environment.
 
 ---
 
 ## Interface Modes
 
-- **Web Panel** — Browser-based interface at `http://localhost:5000`. Includes session management, operator controls, broadcast, and live logs. Can be toggled at runtime via `webstart` / `webstop`.
-- **CLI Mode** — Full-featured terminal interface. Supports all commands, session interaction, operator management, and profiles.
-- **JavaFX GUI** — Desktop application with sidebar-based navigation. Features Overview, Sessions, Command Center, Terminal, Logs, and Settings panels.
-- **TeamServer** — Multi-operator mode that exposes a dedicated REST API on a separate port (default `5001`), allowing multiple clients to connect to the same C2 instance simultaneously.
+- **CLI Mode** — terminal interface for local operators.
+- **Web Panel** — authenticated browser interface.
+- **JavaFX GUI** — desktop interface with overview, listeners, sessions, command center, terminal, logs, and settings.
+- **TeamServer** — backend agent/API mode or a connected CLI/GUI/Web client. The backend API uses port `5001` by default.
 
 ---
 
@@ -186,8 +160,8 @@ RAVEN supports multiple storage backends, configured in `raven.properties` via `
 ## Documentation
 
 - **Quick Start Guide:** [QUICKSTART.md](./QUICKSTART.md)
-- **Documentation:** [Open](https://matrixtm26.github.io/RAVEN)
-- **Wiki:** [Open](https://github.com/MatrixTM26/RAVEN/wiki)
+- **Documentation:** [Open](https://matrixtm26.github.io/RAVEN-C2/)
+- **Wiki:** [Open](https://github.com/MatrixTM26/RAVEN-C2/wiki)
 - **Security Policy:** [SECURITY.md](./SECURITY.md)
 - **Contributing:** [CONTRIBUTING.md](./.github/CONTRIBUTING.md)
 

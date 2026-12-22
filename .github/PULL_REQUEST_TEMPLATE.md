@@ -69,8 +69,8 @@ Testing
 
 Testing Environment
 
-- OS: 7.0.12+kali-amd64 x86_64
-- OpenJDK Version: 17
+- OS:
+- OpenJDK Version: 21
 - RAVEN-C2 Version: v3.0
 
 Test Results

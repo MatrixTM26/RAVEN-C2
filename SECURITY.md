@@ -20,3 +20,5 @@ The maintainer will review the report and may follow up through GitHub. Please a
 ## Safe and Authorized Use
 
 RAVEN-C2 is an adversary-emulation framework. Use it only in isolated labs or engagements with explicit authorization and a clearly defined scope. Protect controller and agent credentials, tokens, and collected test data; restrict access to the control server; and securely remove test infrastructure when an exercise is complete. Do not deploy agents to systems outside the authorized scope.
+
+When testing RAVEN itself, avoid committing certificates, private keys, database files, captured data, logs, or operator credentials. The repository ignores common key and certificate formats, but third-party test artifacts should still be reviewed before submission.

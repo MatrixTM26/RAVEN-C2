@@ -32,12 +32,12 @@
 
 ### 3. Project Structure (Recommended)
 
-- "core/" → main logic
-- "modules/" → feature modules
-- "utils/" → helper functions
-- "config/" → configuration
-- "docs/" → documentation
-- "tests/" → testing
+- `RAVEN/RAVEN-SERVER/src/main/java/com/raven/core/` → core server logic
+- `RAVEN/RAVEN-SERVER/src/main/java/com/raven/interfaces/` → CLI, GUI, Web, and TeamServer interfaces
+- `RAVEN/RAVEN-SERVER/config/` → server, operator, and interface configuration
+- `RAVEN/RAVEN-AGENT/` → standalone Java implant
+- `doc/` → documentation site sources
+- `RAVEN/RAVEN-SERVER/src/main/resources/` → GUI resources
 
 ---
 
@@ -47,8 +47,8 @@
 1. Clone your fork:
 
 ```bash
-    git clone --branch contrib https://github.com/MatrixTM26/RAVEN.git
-    cd RAVEN
+    git clone --branch contrib https://github.com/MatrixTM26/RAVEN-C2.git
+    cd RAVEN-C2
 ```
 
 1. Create a branch:

@@ -16,6 +16,11 @@ Versioning follows [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 - Extended osquery integration
 - Enhanced lateral movement capabilities
 
+### Documentation
+
+- Updated the root project overview and contributor guidance
+- Corrected repository links and documented the Java 21 server build requirement
+
 ---
 
 ## [3.0.0] — 2026-09-03
@@ -24,7 +29,7 @@ Versioning follows [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 - TeamServer mode with dedicated REST API (`-TSC`, `-TSW`, `-TSG`)
 - Full mTLS + HTTPS beacon listener mode (`-F`)
-- Web Panel interface (browser-based at `http://localhost:5000`)
+- Web Panel interface (browser-based at `http://localhost:8080`)
 - JavaFX GUI interface with sidebar navigation
 - AES-256-GCM end-to-end encryption for all agent communication
 - Mutual TLS (mTLS) with PKCS12 certificate lifecycle management
@@ -88,7 +93,7 @@ Versioning follows [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 ---
 
-[Unreleased]: https://github.com/MatrixTM26/RAVEN/compare/v3.0.0...HEAD
-[3.0.0]: https://github.com/MatrixTM26/RAVEN/compare/v2.0.0...v3.0.0
-[2.0.0]: https://github.com/MatrixTM26/RAVEN/compare/v1.0.0...v2.0.0
-[1.0.0]: https://github.com/MatrixTM26/RAVEN/releases/tag/v1.0.0
+[Unreleased]: https://github.com/MatrixTM26/RAVEN-C2/compare/v3.0.0...HEAD
+[3.0.0]: https://github.com/MatrixTM26/RAVEN-C2/compare/v2.0.0...v3.0.0
+[2.0.0]: https://github.com/MatrixTM26/RAVEN-C2/compare/v1.0.0...v2.0.0
+[1.0.0]: https://github.com/MatrixTM26/RAVEN-C2/releases/tag/v1.0.0

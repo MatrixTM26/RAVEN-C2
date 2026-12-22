@@ -1,0 +1,65 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  build:
+    name: Build and Test (Java ${{ matrix.java }})
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    strategy:
+      fail-fast: false
+      matrix:
+        java: ['17', '21']
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v6
+
+      - name: Detect build tool
+        id: tool
+        run: |
+          if [ -f pom.xml ]; then
+            echo "name=maven" >> "$GITHUB_OUTPUT"
+          else
+            echo "name=gradle" >> "$GITHUB_OUTPUT"
+          fi
+
+      - name: Set up JDK
+        uses: actions/setup-java@v5
+        with:
+          distribution: temurin
+          java-version: ${{ matrix.java }}
+          cache: ${{ steps.tool.outputs.name }}
+
+      - name: Build with Maven
+        if: steps.tool.outputs.name == 'maven'
+        run: mvn -B -ntp verify
+
+      - name: Build with Gradle
+        if: steps.tool.outputs.name == 'gradle'
+        run: |
+          chmod +x gradlew
+          ./gradlew build
+
+      - name: Upload test reports
+        if: always()
+        uses: actions/upload-artifact@v6
+        with:
+          name: test-reports-java-${{ matrix.java }}
+          path: |
+            **/target/surefire-reports/
+            **/target/failsafe-reports/
+            **/build/reports/tests/
+          if-no-files-found: ignore
+

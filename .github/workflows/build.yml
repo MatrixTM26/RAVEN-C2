@@ -58,7 +58,7 @@ jobs:
                   git push origin ${{ github.event.inputs.target_branch }}
 
             - name: Upload JAR As Artifact
-              uses: actions/upload-artifact@v4
+              uses: actions/upload-artifact@v7
               with:
                   name: raven-jar
                   path: RAVEN/raven.jar

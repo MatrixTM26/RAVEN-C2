@@ -4,9 +4,9 @@
 
 Security reports are accepted for the latest version on the `main` branch. Other versions may not receive security fixes; please upgrade to the latest version before reporting an issue when practical.
 
-| Version | Supported |
-| --- | --- |
-| Latest `main` | Yes |
+| Version        | Supported    |
+| -------------- | ------------ |
+| Latest `main`  | Yes          |
 | Older versions | No guarantee |
 
 ## Reporting a Vulnerability

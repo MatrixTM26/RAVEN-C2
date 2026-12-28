@@ -122,12 +122,7 @@ function FbCopy(text) {
 function TickUptime() {
     if (!State.serverStartedAt || !State.serverRunning) return;
     let s = Math.floor(Date.now() / 1000 - State.serverStartedAt);
-    let str =
-        String(Math.floor(s / 3600)).padStart(2, "0") +
-        ":" +
-        String(Math.floor((s % 3600) / 60)).padStart(2, "0") +
-        ":" +
-        String(s % 60).padStart(2, "0");
+    let str = String(Math.floor(s / 3600)).padStart(2, "0") + ":" + String(Math.floor((s % 3600) / 60)).padStart(2, "0") + ":" + String(s % 60).padStart(2, "0");
     let el = document.getElementById("stat-uptime");
     if (el) el.textContent = str;
     uptimeTimer = setTimeout(TickUptime, 1000 - (Date.now() % 1000) || 1000);
@@ -211,11 +206,8 @@ async function ToggleServer() {
 }
 
 async function StartSrv() {
-    let h =
-        (document.getElementById("input-host") || {}).value || State.serverHost;
-    let p = parseInt(
-        (document.getElementById("input-port") || {}).value || State.serverPort
-    );
+    let h = (document.getElementById("input-host") || {}).value || State.serverHost;
+    let p = parseInt((document.getElementById("input-port") || {}).value || State.serverPort);
     let m = (document.getElementById("input-mode") || {}).value || "MULTI";
     State.serverHost = h;
     State.serverPort = p;
@@ -241,8 +233,7 @@ async function StartSrv() {
             Log("Error: " + (d.Error || d.Message || "Unknown"), "error");
         }
     } catch (e) {
-        if (e.message !== "Unauthorized")
-            Log("API error: " + e.message, "error");
+        if (e.message !== "Unauthorized") Log("API error: " + e.message, "error");
     }
 }
 
@@ -271,8 +262,7 @@ async function StopSrv() {
             Log("Stop error: " + (d.Error || d.Message), "error");
         }
     } catch (e) {
-        if (e.message !== "Unauthorized")
-            Log("API error: " + e.message, "error");
+        if (e.message !== "Unauthorized") Log("API error: " + e.message, "error");
     }
 }
 
@@ -322,20 +312,12 @@ async function PollAgents() {
     try {
         let d = await (await Api("/api/agents")).json();
         let agents = d.Agents || [];
-        let cur = new Set(State.agentList.map(a => a.ID));
-        let nxt = new Set(agents.map(a => a.ID));
-        agents.forEach(a => {
+        let cur = new Set(State.agentList.map((a) => a.ID));
+        let nxt = new Set(agents.map((a) => a.ID));
+        agents.forEach((a) => {
             if (!cur.has(a.ID)) {
                 let name = a.DisplayName || a.AgentName || "AGENT-" + a.ID;
-                Log(
-                    "Agent connected: [" +
-                        name +
-                        "] " +
-                        (a.AgentIP || "") +
-                        " key=" +
-                        (a.SessionKey || "—"),
-                    "success"
-                );
+                Log("Agent connected: [" + name + "] " + (a.AgentIP || "") + " key=" + (a.SessionKey || "—"), "success");
             }
         });
         State.agentList = agents;
@@ -356,11 +338,8 @@ async function PollLogs() {
         let d = await (await Api("/api/logs")).json();
         let svl = d.Logs || [];
         if (svl.length > State.lastLogCount) {
-            svl.slice(State.lastLogCount).forEach(entry => {
-                let msg =
-                    typeof entry === "string"
-                        ? entry
-                        : entry.Message || String(entry);
+            svl.slice(State.lastLogCount).forEach((entry) => {
+                let msg = typeof entry === "string" ? entry : entry.Message || String(entry);
                 Log("[SERVER] " + msg);
             });
             State.lastLogCount = svl.length;
@@ -397,8 +376,7 @@ async function KillAgent(id) {
             Log("Kill failed: " + (d.Error || d.Message), "error");
         }
     } catch (e) {
-        if (e.message !== "Unauthorized")
-            Log("Kill error: " + e.message, "error");
+        if (e.message !== "Unauthorized") Log("Kill error: " + e.message, "error");
     }
 }
 
@@ -407,10 +385,7 @@ async function executeCommand() {
     let raw = inp ? inp.value.trim() : "";
     if (!raw) return;
     if (!State.selectedId) {
-        AppendOutput(
-            "[!] No agent selected — go to Agents and target one first",
-            "err"
-        );
+        AppendOutput("[!] No agent selected — go to Agents and target one first", "err");
         return;
     }
     inp.value = "";
@@ -428,13 +403,9 @@ async function executeCommand() {
             })
         });
         let d = await r.json();
-        AppendOutput(
-            d.Success ? d.Output || "" : "[!] " + d.Output,
-            d.Success ? "out" : "err"
-        );
+        AppendOutput(d.Success ? d.Output || "" : "[!] " + d.Output, d.Success ? "out" : "err");
     } catch (e) {
-        if (e.message !== "Unauthorized")
-            AppendOutput("[!] " + e.message, "err");
+        if (e.message !== "Unauthorized") AppendOutput("[!] " + e.message, "err");
     }
     AppendOutput("─".repeat(48), "sep");
 }
@@ -455,7 +426,7 @@ function copyOutput(btn) {
     if (!el) return;
     CopyText(
         Array.from(el.querySelectorAll(".term-line"))
-            .map(l => l.textContent)
+            .map((l) => l.textContent)
             .join("\n"),
         btn
     );
@@ -467,9 +438,7 @@ function clearOutput() {
 }
 
 async function downloadFile() {
-    let src = (
-        (document.getElementById("adv-source") || {}).value || ""
-    ).trim();
+    let src = ((document.getElementById("adv-source") || {}).value || "").trim();
     if (!State.selectedId) {
         AppendOutput("[!] No agent selected", "err");
         return;
@@ -489,19 +458,14 @@ async function downloadFile() {
             })
         });
         let d = await r.json();
-        AppendOutput(
-            d.Success ? d.Output : "[!] " + d.Output,
-            d.Success ? "ok" : "err"
-        );
+        AppendOutput(d.Success ? d.Output : "[!] " + d.Output, d.Success ? "ok" : "err");
     } catch (e) {
         AppendOutput("[!] Download failed", "err");
     }
 }
 
 async function uploadFile() {
-    let src = (
-        (document.getElementById("adv-source") || {}).value || ""
-    ).trim();
+    let src = ((document.getElementById("adv-source") || {}).value || "").trim();
     let dst = ((document.getElementById("adv-dest") || {}).value || "").trim();
     if (!State.selectedId || !src || !dst) {
         AppendOutput("[!] Select agent and provide src/dst", "err");
@@ -518,22 +482,14 @@ async function uploadFile() {
             })
         });
         let d = await r.json();
-        AppendOutput(
-            d.Success ? d.Output : "[!] " + d.Output,
-            d.Success ? "ok" : "err"
-        );
+        AppendOutput(d.Success ? d.Output : "[!] " + d.Output, d.Success ? "ok" : "err");
     } catch (e) {
         AppendOutput("[!] Upload failed", "err");
     }
 }
 
 function copyLogs(btn) {
-    CopyText(
-        State.logs
-            .map(l => "[" + l.ts + "] [" + l.level.toUpperCase() + "] " + l.msg)
-            .join("\n"),
-        btn
-    );
+    CopyText(State.logs.map((l) => "[" + l.ts + "] [" + l.level.toUpperCase() + "] " + l.msg).join("\n"), btn);
 }
 
 function clearLogs() {
@@ -547,19 +503,13 @@ async function LoadTeam() {
     let c = document.getElementById("team-container");
     if (!c) return;
     try {
-        let [opRes, roleRes] = await Promise.all([
-            Api("/api/team/operators"),
-            Api("/api/team/roles").catch(() => null)
-        ]);
+        let [opRes, roleRes] = await Promise.all([Api("/api/team/operators"), Api("/api/team/roles").catch(() => null)]);
         let ops = (await opRes.json()).Operators || [];
         let roles = roleRes ? (await roleRes.json()).Roles || [] : [];
         c.innerHTML = RenderTeamTable(ops, roles);
     } catch (e) {
         if (e.message !== "Unauthorized") {
-            c.innerHTML =
-                '<div style="color:#ff4444;padding:16px;font-family:var(--mono);font-size:11px;">Error: ' +
-                Esc(e.message) +
-                "</div>";
+            c.innerHTML = '<div style="color:#ff4444;padding:16px;font-family:var(--mono);font-size:11px;">Error: ' + Esc(e.message) + "</div>";
         }
     }
 }
@@ -636,12 +586,7 @@ async function RunServerCmd() {
                         body: JSON.stringify({ AgentId: id })
                     })
                 ).json();
-                Log(
-                    d.Success
-                        ? "[+] Killed session-" + id
-                        : "[!] " + (d.Error || "Failed"),
-                    d.Success ? "success" : "error"
-                );
+                Log(d.Success ? "[+] Killed session-" + id : "[!] " + (d.Error || "Failed"), d.Success ? "success" : "error");
                 break;
             }
             case "sessions":
@@ -651,42 +596,12 @@ async function RunServerCmd() {
                     Log("  ⚠ No active sessions");
                     break;
                 }
-                (d.Agents || []).forEach(a =>
-                    Log(
-                        "  #" +
-                            a.ID +
-                            "  " +
-                            (a.DisplayName || a.AgentName || "?") +
-                            "  " +
-                            a.Type +
-                            "  " +
-                            a.User +
-                            "@" +
-                            a.Hostname +
-                            "  " +
-                            a.OS +
-                            "  key=" +
-                            (a.SessionKey || "—")
-                    )
-                );
+                (d.Agents || []).forEach((a) => Log("  #" + a.ID + "  " + (a.DisplayName || a.AgentName || "?") + "  " + a.Type + "  " + a.User + "@" + a.Hostname + "  " + a.OS + "  key=" + (a.SessionKey || "—")));
                 break;
             }
             case "status": {
                 let d = await (await Api("/api/server/status")).json();
-                Log(
-                    "  Status:" +
-                        d.Status +
-                        "  Mode:" +
-                        d.Mode +
-                        "  Address:" +
-                        d.Host +
-                        ":" +
-                        d.Port +
-                        "  Sessions:" +
-                        d.Agents +
-                        "  DB:" +
-                        d.DB
-                );
+                Log("  Status:" + d.Status + "  Mode:" + d.Mode + "  Address:" + d.Host + ":" + d.Port + "  Sessions:" + d.Agents + "  DB:" + d.DB);
                 break;
             }
             case "exec": {
@@ -706,10 +621,7 @@ async function RunServerCmd() {
                         })
                     })
                 ).json();
-                Log(
-                    (d.Success ? "    [+] " : "    [!] ") + d.Output,
-                    d.Success ? "success" : "error"
-                );
+                Log((d.Success ? "    [+] " : "    [!] ") + d.Output, d.Success ? "success" : "error");
                 break;
             }
             case "broadcast": {
@@ -719,10 +631,7 @@ async function RunServerCmd() {
                     Log("[!] Usage: broadcast <all|ids> <cmd>", "error");
                     break;
                 }
-                let endpoint =
-                    tgt.toLowerCase() === "all"
-                        ? "/api/command/broadcastall"
-                        : "/api/command/broadcast";
+                let endpoint = tgt.toLowerCase() === "all" ? "/api/command/broadcastall" : "/api/command/broadcast";
                 let body =
                     tgt.toLowerCase() === "all"
                         ? {
@@ -740,16 +649,7 @@ async function RunServerCmd() {
                         body: JSON.stringify(body)
                     })
                 ).json();
-                Object.entries(d.Results || {}).forEach(([id, v]) =>
-                    Log(
-                        "  [" +
-                            id +
-                            "] " +
-                            (v.Success ? "✔ " : "✘ ") +
-                            (v.Output || ""),
-                        v.Success ? "success" : "error"
-                    )
-                );
+                Object.entries(d.Results || {}).forEach(([id, v]) => Log("  [" + id + "] " + (v.Success ? "✔ " : "✘ ") + (v.Output || ""), v.Success ? "success" : "error"));
                 break;
             }
             case "screenshot": {
@@ -767,10 +667,7 @@ async function RunServerCmd() {
                         })
                     })
                 ).json();
-                Log(
-                    (d.Success ? "    [+] " : "    [!] ") + d.Output,
-                    d.Success ? "success" : "error"
-                );
+                Log((d.Success ? "    [+] " : "    [!] ") + d.Output, d.Success ? "success" : "error");
                 break;
             }
             case "download":
@@ -791,10 +688,7 @@ async function RunServerCmd() {
                         })
                     })
                 ).json();
-                Log(
-                    (d.Success ? "    [+] " : "    [!] ") + d.Output,
-                    d.Success ? "success" : "error"
-                );
+                Log((d.Success ? "    [+] " : "    [!] ") + d.Output, d.Success ? "success" : "error");
                 break;
             }
             case "upload": {
@@ -802,10 +696,7 @@ async function RunServerCmd() {
                 let local = parts[2] || "";
                 let remote = parts[3] || "";
                 if (!id || !local) {
-                    Log(
-                        "[!] Usage: upload <id> <local-path> [remote-path]",
-                        "error"
-                    );
+                    Log("[!] Usage: upload <id> <local-path> [remote-path]", "error");
                     break;
                 }
                 let d = await (
@@ -819,25 +710,13 @@ async function RunServerCmd() {
                         })
                     })
                 ).json();
-                Log(
-                    (d.Success ? "    [+] " : "    [!] ") + d.Output,
-                    d.Success ? "success" : "error"
-                );
+                Log((d.Success ? "    [+] " : "    [!] ") + d.Output, d.Success ? "success" : "error");
                 break;
             }
             case "listopt":
             case "operators": {
                 let d = await (await Api("/api/team/operators")).json();
-                (d.Operators || []).forEach(op =>
-                    Log(
-                        "  " +
-                            op.Username.padEnd(16) +
-                            "  " +
-                            (op.Role || "?").padEnd(10) +
-                            "  " +
-                            (op.LastSeen || "Never")
-                    )
-                );
+                (d.Operators || []).forEach((op) => Log("  " + op.Username.padEnd(16) + "  " + (op.Role || "?").padEnd(10) + "  " + (op.LastSeen || "Never")));
                 break;
             }
             case "history": {
@@ -849,18 +728,7 @@ async function RunServerCmd() {
                         body: JSON.stringify({ AgentId: id, Limit: lim })
                     })
                 ).json();
-                (d.History || []).forEach(h =>
-                    Log(
-                        "  [" +
-                            (h.Timestamp || "") +
-                            "] #" +
-                            h.AgentId +
-                            " " +
-                            (h.Operator || "?") +
-                            " » " +
-                            h.Command
-                    )
-                );
+                (d.History || []).forEach((h) => Log("  [" + (h.Timestamp || "") + "] #" + h.AgentId + " " + (h.Operator || "?") + " » " + h.Command));
                 break;
             }
             case "chathistory": {
@@ -870,18 +738,7 @@ async function RunServerCmd() {
                         body: JSON.stringify({ Limit: 50 })
                     })
                 ).json();
-                (d.Logs || []).forEach(m =>
-                    Log(
-                        "  [" +
-                            (m.Timestamp || "") +
-                            "] " +
-                            (m.From || "?") +
-                            " → " +
-                            (m.To || "all") +
-                            ": " +
-                            (m.Message || "")
-                    )
-                );
+                (d.Logs || []).forEach((m) => Log("  [" + (m.Timestamp || "") + "] " + (m.From || "?") + " → " + (m.To || "all") + ": " + (m.Message || "")));
                 break;
             }
             case "agentgen":
@@ -909,34 +766,16 @@ async function RunServerCmd() {
             }
             case "logs": {
                 let d = await (await Api("/api/logs")).json();
-                (d.Logs || []).slice(-30).forEach(l => Log("  " + l));
+                (d.Logs || []).slice(-30).forEach((l) => Log("  " + l));
                 break;
             }
             case "help": {
                 Log("  Available commands:");
-                [
-                    "sessions/agents",
-                    "exec <id> <cmd>",
-                    "broadcast <all|ids> <cmd>",
-                    "kill <id>",
-                    "screenshot <id>",
-                    "download <id> <path>",
-                    "upload <id> <local> [remote]",
-                    "status",
-                    "history [id] [limit]",
-                    "listopt",
-                    "chathistory",
-                    "agentgen <id> [host] [port] [lang] [mtls]",
-                    "logs",
-                    "help"
-                ].forEach(c => Log("    " + c));
+                ["sessions/agents", "exec <id> <cmd>", "broadcast <all|ids> <cmd>", "kill <id>", "screenshot <id>", "download <id> <path>", "upload <id> <local> [remote]", "status", "history [id] [limit]", "listopt", "chathistory", "agentgen <id> [host] [port] [lang] [mtls]", "logs", "help"].forEach((c) => Log("    " + c));
                 break;
             }
             default:
-                Log(
-                    "[!] Unknown: " + cmd + " — type 'help' for commands",
-                    "error"
-                );
+                Log("[!] Unknown: " + cmd + " — type 'help' for commands", "error");
         }
     } catch (e) {
         if (e.message !== "Unauthorized") Log("[!] " + e.message, "error");
@@ -973,22 +812,16 @@ document.addEventListener("DOMContentLoaded", async () => {
     UpdateTargetBadge();
     InitBottomNavScroll();
 
-    document
-        .querySelectorAll("[data-nav]")
-        .forEach(el =>
-            el.addEventListener("click", () => GoTo(el.dataset.nav))
-        );
+    document.querySelectorAll("[data-nav]").forEach((el) => el.addEventListener("click", () => GoTo(el.dataset.nav)));
 
-    ["topbar-server-btn", "mobile-server-btn", "server-toggle-btn"].forEach(
-        id => {
-            let el = document.getElementById(id);
-            if (el) el.addEventListener("click", ToggleServer);
-        }
-    );
+    ["topbar-server-btn", "mobile-server-btn", "server-toggle-btn"].forEach((id) => {
+        let el = document.getElementById(id);
+        if (el) el.addEventListener("click", ToggleServer);
+    });
 
     let ci = document.getElementById("cmd-input");
     if (ci) {
-        ci.addEventListener("keydown", e => {
+        ci.addEventListener("keydown", (e) => {
             if (e.key === "Enter") {
                 executeCommand();
                 return;
@@ -1006,7 +839,7 @@ document.addEventListener("DOMContentLoaded", async () => {
 
     let si = document.getElementById("srv-cmd-input");
     if (si)
-        si.addEventListener("keydown", e => {
+        si.addEventListener("keydown", (e) => {
             if (e.key === "Enter") RunServerCmd();
         });
 

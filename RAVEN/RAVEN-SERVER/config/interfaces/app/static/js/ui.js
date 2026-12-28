@@ -11,22 +11,14 @@ const QuickCmds = [
 ];
 
 function Esc(s) {
-    return String(s)
-        .replace(/&/g, "&amp;")
-        .replace(/</g, "&lt;")
-        .replace(/>/g, "&gt;")
-        .replace(/"/g, "&quot;");
+    return String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
 }
 
 function GoTo(sec) {
-    document
-        .querySelectorAll(".section")
-        .forEach(el => el.classList.remove("active"));
+    document.querySelectorAll(".section").forEach((el) => el.classList.remove("active"));
     let target = document.getElementById("section-" + sec);
     if (target) target.classList.add("active");
-    document
-        .querySelectorAll("[data-nav]")
-        .forEach(el => el.classList.toggle("active", el.dataset.nav === sec));
+    document.querySelectorAll("[data-nav]").forEach((el) => el.classList.toggle("active", el.dataset.nav === sec));
     let titles = {
         dashboard: "Dashboard",
         server: "Server",
@@ -36,7 +28,7 @@ function GoTo(sec) {
         team: "Team",
         about: "About"
     };
-    ["mobile-title", "topbar-title"].forEach(id => {
+    ["mobile-title", "topbar-title"].forEach((id) => {
         let el = document.getElementById(id);
         if (el) el.textContent = titles[sec] || sec;
     });
@@ -47,7 +39,7 @@ function GoTo(sec) {
 
 function TickClock() {
     let t = new Date().toLocaleTimeString("en-US", { hour12: false });
-    ["topnav-clock", "mobile-clock"].forEach(id => {
+    ["topnav-clock", "mobile-clock"].forEach((id) => {
         let el = document.getElementById(id);
         if (el) el.textContent = t;
     });
@@ -65,50 +57,34 @@ function UpdateSphere() {
         val.classList.toggle("online", up);
     }
     let detail = document.getElementById("sphere-detail");
-    if (detail)
-        detail.textContent = up
-            ? "Listening on " + State.serverAddress
-            : "Server not running";
+    if (detail) detail.textContent = up ? "Listening on " + State.serverAddress : "Server not running";
 }
 
 function UpdateStats() {
     let sv = document.getElementById("stat-server-status");
     if (sv) {
-        sv.className =
-            "stat-val " + (State.serverRunning ? "online" : "offline");
-        sv.innerHTML =
-            '<span class="status-dot' +
-            (State.serverRunning ? " online" : "") +
-            '"></span>' +
-            (State.serverRunning ? "Online" : "Offline");
+        sv.className = "stat-val " + (State.serverRunning ? "online" : "offline");
+        sv.innerHTML = '<span class="status-dot' + (State.serverRunning ? " online" : "") + '"></span>' + (State.serverRunning ? "Online" : "Offline");
     }
     let agents = document.getElementById("stat-agents");
     if (agents) agents.textContent = State.agentList.length;
     let conns = document.getElementById("stat-connections");
     if (conns) conns.textContent = State.agentList.length;
-    ["server-address-val", "server-address-val2"].forEach(id => {
+    ["server-address-val", "server-address-val2"].forEach((id) => {
         let el = document.getElementById(id);
         if (el) el.textContent = State.serverAddress || "—";
     });
-    ["session-key-val", "session-key-val2"].forEach(id => {
+    ["session-key-val", "session-key-val2"].forEach((id) => {
         let el = document.getElementById(id);
-        if (el)
-            el.textContent = State.sessionKey
-                ? State.sessionKey.substring(0, 32) + "…"
-                : "—";
+        if (el) el.textContent = State.sessionKey ? State.sessionKey.substring(0, 32) + "…" : "—";
     });
 }
 
 function UpdateToggleBtns() {
     let up = State.serverRunning;
-    document
-        .querySelectorAll(".server-toggle-btn")
-        .forEach(b => b.classList.toggle("online", up));
+    document.querySelectorAll(".server-toggle-btn").forEach((b) => b.classList.toggle("online", up));
     let cb = document.getElementById("server-toggle-btn");
-    if (cb)
-        cb.innerHTML = up
-            ? '<i class="fas fa-stop"></i> Stop Server'
-            : '<i class="fas fa-play"></i> Start Server';
+    if (cb) cb.innerHTML = up ? '<i class="fas fa-stop"></i> Stop Server' : '<i class="fas fa-play"></i> Start Server';
 }
 
 function UpdateAgentBadges() {
@@ -130,8 +106,7 @@ function UpdateBadge() {
     if (badge) {
         if (State.operator) {
             badge.style.display = "";
-            badge.textContent =
-                State.operator + " [" + (State.role || "?") + "]";
+            badge.textContent = State.operator + " [" + (State.role || "?") + "]";
         } else {
             badge.style.display = "none";
         }
@@ -143,14 +118,11 @@ function RenderAgents() {
     let c = document.getElementById("agent-cards");
     if (!c) return;
     if (!State.agentList.length) {
-        c.innerHTML =
-            '<div class="empty-state"><i class="fas fa-satellite-dish"></i>' +
-            '<div class="empty-title">NO ACTIVE AGENTS</div>' +
-            '<div class="empty-sub">Waiting for agents to connect...</div></div>';
+        c.innerHTML = '<div class="empty-state"><i class="fas fa-satellite-dish"></i>' + '<div class="empty-title">NO ACTIVE AGENTS</div>' + '<div class="empty-sub">Waiting for agents to connect...</div></div>';
         return;
     }
     c.innerHTML = State.agentList
-        .map(a => {
+        .map((a) => {
             let name = Esc(a.DisplayName || a.AgentName || "AGENT-" + a.ID);
             let sel = State.selectedId === a.ID;
             return `<div class="agent-card${sel ? " selected" : ""}" data-id="${a.ID}">
@@ -171,8 +143,8 @@ function RenderAgents() {
     </div>`;
         })
         .join("");
-    c.querySelectorAll(".agent-card").forEach(card => {
-        card.addEventListener("click", e => {
+    c.querySelectorAll(".agent-card").forEach((card) => {
+        card.addEventListener("click", (e) => {
             if (e.target.closest("button")) return;
             SelectAgent(parseInt(card.dataset.id));
         });
@@ -183,16 +155,10 @@ function UpdateTargetBadge() {
     let b = document.getElementById("target-badge");
     if (!b) return;
     if (State.selectedId != null) {
-        let a = State.agentList.find(x => x.ID === State.selectedId);
-        let name = a
-            ? a.DisplayName || a.AgentName || "AGENT-" + State.selectedId
-            : "AGENT-" + State.selectedId;
+        let a = State.agentList.find((x) => x.ID === State.selectedId);
+        let name = a ? a.DisplayName || a.AgentName || "AGENT-" + State.selectedId : "AGENT-" + State.selectedId;
         b.className = "target-badge";
-        b.innerHTML =
-            '<i class="fas fa-circle-dot"></i> ' +
-            Esc(name) +
-            " #" +
-            State.selectedId;
+        b.innerHTML = '<i class="fas fa-circle-dot"></i> ' + Esc(name) + " #" + State.selectedId;
     } else {
         b.className = "target-badge none";
         b.innerHTML = '<i class="fas fa-circle-dot"></i> NONE SELECTED';
@@ -203,25 +169,17 @@ function RenderLogs() {
     let el = document.getElementById("log-container");
     if (!el) return;
     if (!State.logs.length) {
-        el.innerHTML =
-            '<div class="empty-state" style="min-height:80px"><i class="fas fa-clipboard-list"></i>' +
-            '<div class="empty-sub">No logs yet</div></div>';
+        el.innerHTML = '<div class="empty-state" style="min-height:80px"><i class="fas fa-clipboard-list"></i>' + '<div class="empty-sub">No logs yet</div></div>';
         return;
     }
-    el.innerHTML = State.logs
-        .map(
-            e =>
-                `<div class="log-entry ${Esc(e.level)}"><span class="log-time">[${Esc(e.ts)}] [${Esc(e.level.toUpperCase())}]</span>` +
-                `<span class="log-msg">${Esc(e.msg)}</span></div>`
-        )
-        .join("");
+    el.innerHTML = State.logs.map((e) => `<div class="log-entry ${Esc(e.level)}"><span class="log-time">[${Esc(e.ts)}] [${Esc(e.level.toUpperCase())}]</span>` + `<span class="log-msg">${Esc(e.msg)}</span></div>`).join("");
     el.scrollTop = el.scrollHeight;
 }
 
 function AppendOutput(text, type) {
     let el = document.getElementById("terminal-output");
     if (!el) return;
-    (text || "").split("\n").forEach(line => {
+    (text || "").split("\n").forEach((line) => {
         let d = document.createElement("div");
         d.className = "term-line " + (type || "out");
         d.textContent = line;
@@ -233,10 +191,7 @@ function AppendOutput(text, type) {
 function RenderQuickCmds() {
     let g = document.getElementById("quick-grid");
     if (!g) return;
-    g.innerHTML = QuickCmds.map(
-        q =>
-            `<button class="quick-btn" onclick="QuickCmd('${q.cmd}')"><i class="${q.icon}"></i>${q.label}</button>`
-    ).join("");
+    g.innerHTML = QuickCmds.map((q) => `<button class="quick-btn" onclick="QuickCmd('${q.cmd}')"><i class="${q.icon}"></i>${q.label}</button>`).join("");
 }
 
 function RenderTeamTable(ops, roles) {
@@ -247,7 +202,7 @@ function RenderTeamTable(ops, roles) {
       <table style="width:100%;border-collapse:collapse;font-size:11px;">
         ${roles
             .map(
-                r => `<tr style="border-bottom:1px solid var(--border);">
+                (r) => `<tr style="border-bottom:1px solid var(--border);">
           <td style="padding:6px 8px;color:var(--text);font-weight:600;font-family:var(--mono);width:120px;">${Esc(r.Name)}</td>
           <td style="padding:6px 8px;color:var(--text-dim);font-family:var(--mono);">${Esc(r.Permissions)}</td>
         </tr>`
@@ -267,7 +222,7 @@ function RenderTeamTable(ops, roles) {
       </tr></thead>
       <tbody>
         ${ops
-            .map(op => {
+            .map((op) => {
                 let isSelf = op.Username === State.operator;
                 let isAdmin = op.Username === "admin";
                 return `<tr style="border-bottom:1px solid var(--border);">
@@ -297,9 +252,7 @@ function SvgEl(tag, attrs) {
 }
 
 function getThemeColor(varName) {
-    return getComputedStyle(document.documentElement)
-        .getPropertyValue(varName)
-        .trim();
+    return getComputedStyle(document.documentElement).getPropertyValue(varName).trim();
 }
 
 function DrawTopology() {
@@ -472,35 +425,14 @@ function DrawTopology() {
         svg.appendChild(pkt);
 
         let name = a.DisplayName || a.AgentName || "AGENT-" + a.ID;
-        DrawTopoNode(
-            svg,
-            ax,
-            ay,
-            name,
-            a.AgentIP || "",
-            false,
-            () => SelectAndGo(a.ID),
-            sel,
-            { clrAccent, clrOk, clrWarn, clrMuted, clrText, clrBorder, isDark }
-        );
+        DrawTopoNode(svg, ax, ay, name, a.AgentIP || "", false, () => SelectAndGo(a.ID), sel, { clrAccent, clrOk, clrWarn, clrMuted, clrText, clrBorder, isDark });
     });
 
-    DrawTopoNode(
-        svg,
-        cx,
-        cy,
-        "C2 SERVER",
-        State.serverHost + ":" + State.serverPort,
-        true,
-        null,
-        false,
-        { clrAccent, clrOk, clrWarn, clrMuted, clrText, clrBorder, isDark }
-    );
+    DrawTopoNode(svg, cx, cy, "C2 SERVER", State.serverHost + ":" + State.serverPort, true, null, false, { clrAccent, clrOk, clrWarn, clrMuted, clrText, clrBorder, isDark });
 }
 
 function DrawTopoNode(svg, x, y, label, sub, isServer, onClick, sel, colors) {
-    let { clrAccent, clrOk, clrWarn, clrMuted, clrText, clrBorder, isDark } =
-        colors;
+    let { clrAccent, clrOk, clrWarn, clrMuted, clrText, clrBorder, isDark } = colors;
     let g = SvgEl("g");
     if (onClick) {
         g.style.cursor = "pointer";
@@ -538,11 +470,9 @@ function DrawTopoNode(svg, x, y, label, sub, isServer, onClick, sel, colors) {
 
     let iconPath;
     if (isServer) {
-        iconPath =
-            "M-7,-6 L7,-6 L7,6 L-7,6 Z M-5,-4 L5,-4 M-5,-1 L5,-1 M-5,2 L3,2";
+        iconPath = "M-7,-6 L7,-6 L7,6 L-7,6 Z M-5,-4 L5,-4 M-5,-1 L5,-1 M-5,2 L3,2";
     } else {
-        iconPath =
-            "M-7,-5 L7,-5 L7,3 L-7,3 Z M-4,3 L4,3 L4,5 L-4,5 Z M-5,-3 L5,-3 M-5,-1 L3,-1";
+        iconPath = "M-7,-5 L7,-5 L7,3 L-7,3 Z M-4,3 L4,3 L4,5 L-4,5 Z M-5,-3 L5,-3 M-5,-1 L3,-1";
     }
 
     let iconG = SvgEl("g");
@@ -592,8 +522,7 @@ function ShowLogin(msg) {
     if (old) old.remove();
     let ov = document.createElement("div");
     ov.id = "login-overlay";
-    ov.style.cssText =
-        "position:fixed;inset:0;background:rgba(0,0,0,0.7);display:flex;align-items:center;justify-content:center;z-index:9999;backdrop-filter:blur(4px);";
+    ov.style.cssText = "position:fixed;inset:0;background:rgba(0,0,0,0.7);display:flex;align-items:center;justify-content:center;z-index:9999;backdrop-filter:blur(4px);";
     ov.innerHTML = `
     <div style="background:var(--bg1);border:1px solid var(--border-strong);border-radius:6px;padding:36px 32px;width:340px;max-width:94vw;text-align:center;box-shadow:0 8px 32px rgba(0,0,0,0.3);">
       <div style="font-family:'Syne',sans-serif;font-size:20px;font-weight:800;color:var(--text);letter-spacing:2px;margin-bottom:3px;">RAVEN</div>
@@ -621,14 +550,14 @@ function ShowLogin(msg) {
         u.focus();
         u.addEventListener("focus", () => (u.style.borderColor = "#2563eb"));
         u.addEventListener("blur", () => (u.style.borderColor = ""));
-        u.onkeydown = e => {
+        u.onkeydown = (e) => {
             if (e.key === "Enter" && p) p.focus();
         };
     }
     if (p) {
         p.addEventListener("focus", () => (p.style.borderColor = "#2563eb"));
         p.addEventListener("blur", () => (p.style.borderColor = ""));
-        p.onkeydown = e => {
+        p.onkeydown = (e) => {
             if (e.key === "Enter") DoLogin();
         };
     }
@@ -639,7 +568,7 @@ function InitBottomNavScroll() {
     if (!cont) return;
     cont.addEventListener(
         "scroll",
-        e => {
+        (e) => {
             let el = e.target;
             let st = el.scrollTop;
             let atBot = el.scrollHeight - st - el.clientHeight < 32;

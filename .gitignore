@@ -1,17 +1,11 @@
-.env
-.env*
-venv/
-certs/
 *.pem
-*.p12
-*.cert
 *.crt
-*.key
-*.pub
-target/*.jar
-logs/
 *.log
-rmRefLog.sh
-clean.sh
-exports/
+*.db
+*.sql
+*.sqlite
+*.bin
+*.pyc
 
+node_modules/
+__pycache__/

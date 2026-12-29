@@ -63,4 +63,4 @@ Output goes to `IMPLANT/<AGENT_ID>/`.
 
 ## Contact
 
-[COSTACT](mailto:anonymous.matrixtm26.dev@gmail.com)
+[CONTACT](mailto:anonymous.matrixtm26.dev@gmail.com)

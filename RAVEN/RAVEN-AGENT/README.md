@@ -60,3 +60,7 @@ Output goes to `IMPLANT/<AGENT_ID>/`.
 | `raven:spawn`      | Spawn child agent              |
 | `raven:selfdestruct` | Terminate + delete self     |
 | `raven:reconnect`  | Force reconnect                |
+
+## Contact
+
+[COSTACT](mailto:anonymous.matrixtm26.dev@gmail.com)
